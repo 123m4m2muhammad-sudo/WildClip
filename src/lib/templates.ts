@@ -6,9 +6,9 @@ import type { CaptionPresetId, CaptionTemplateMeta } from '../types/aiclip.ts';
 export const CAPTION_TEMPLATES: CaptionTemplateMeta[] = [
   {
     id: 'bold-pop',
-    name: 'Bold Word Pop',
-    subtitle: 'High-impact uppercase kinetic captions with Electric Violet active-word focus.',
-    accentHex: '#8B5CF6',
+    name: 'Wild Orange Pop',
+    subtitle: 'High-impact uppercase kinetic captions with fiery Wild Orange active-word focus.',
+    accentHex: '#FF6B1A',
     previewWords: ['STOP', 'SCROLLING', 'RIGHT', 'NOW'],
     activeWordIndex: 1,
     sampleCategory: 'Hook',
@@ -17,9 +17,9 @@ export const CAPTION_TEMPLATES: CaptionTemplateMeta[] = [
   },
   {
     id: 'violet-pulse',
-    name: 'Violet Pulse',
-    subtitle: 'Crisp studio weight with soft lavender word highlight tailored for podcast clips.',
-    accentHex: '#A78BFA',
+    name: 'Forest Emerald',
+    subtitle: 'Crisp studio weight with lush emerald highlight tailored for podcast clips.',
+    accentHex: '#4ADE80',
     previewWords: ['THE', 'BIGGEST', 'GROWTH', 'LEVER'],
     activeWordIndex: 2,
     sampleCategory: 'Educational',
@@ -40,8 +40,8 @@ export const CAPTION_TEMPLATES: CaptionTemplateMeta[] = [
   {
     id: 'clean-glass',
     name: 'Clean Glass',
-    subtitle: 'Subtle sentence-case lower-third captions for editorial explainers and tutorials.',
-    accentHex: '#8B5CF6',
+    subtitle: 'Subtle sentence-case lower-third captions with green highlight for explainers.',
+    accentHex: '#22C55E',
     previewWords: ['Notice', 'how', 'retention', 'spikes'],
     activeWordIndex: 2,
     sampleCategory: 'Explanation',

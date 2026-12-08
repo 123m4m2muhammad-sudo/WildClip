@@ -31,7 +31,7 @@ import type {
   ProjectData,
 } from './types/aiclip.ts';
 
-function AIClipWorkspace() {
+function WildClipWorkspace() {
   const { authReady, user, profile, updatePreferences } = useAuth();
   const [activeRoute, setActiveRoute] = useState<NavRoute>('welcome');
 
@@ -206,14 +206,16 @@ function AIClipWorkspace() {
       : activeRoute;
 
   return (
-    <div className="relative min-h-screen bg-[#18181C] text-[#FFFFFF] flex flex-col overflow-x-hidden">
-      {/* Restrained Atmospheric Lighting */}
+    <div className="relative min-h-screen wild-backdrop text-[#FFFFFF] flex flex-col overflow-x-hidden">
+      {/* Lush Wild Orange & Forest Green Atmospheric Lighting */}
       <div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 overflow-hidden z-0"
       >
-        <div className="absolute -top-48 left-[18%] w-[620px] h-[420px] rounded-full bg-[#723BFA]/[0.14] blur-[150px]" />
-        <div className="absolute bottom-[-160px] right-[-60px] w-[460px] h-[360px] rounded-full bg-[#B9F500]/[0.06] blur-[150px]" />
+        <div className="absolute -top-44 left-[8%] w-[640px] h-[440px] rounded-full bg-[#FF6B1A]/[0.2] blur-[150px]" />
+        <div className="absolute top-[12%] right-[4%] w-[560px] h-[420px] rounded-full bg-[#22C55E]/[0.18] blur-[150px]" />
+        <div className="absolute bottom-[-160px] left-[22%] w-[520px] h-[380px] rounded-full bg-[#B9F500]/[0.11] blur-[150px]" />
+        <div className="absolute bottom-[-120px] right-[10%] w-[460px] h-[340px] rounded-full bg-[#FF8533]/[0.16] blur-[140px]" />
       </div>
 
       <GlassNavbar activeRoute={activeRoute} onNavigate={handleNavigate} />
@@ -303,7 +305,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <AIClipWorkspace />
+        <WildClipWorkspace />
       </AuthProvider>
     </ErrorBoundary>
   );

@@ -23,7 +23,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('AIClip ErrorBoundary caught error:', error, errorInfo);
+    console.error('WildClip ErrorBoundary caught error:', error, errorInfo);
   }
 
   public render() {
@@ -42,10 +42,10 @@ export class ErrorBoundary extends Component<Props, State> {
       }
 
       return (
-        <div className="min-h-screen bg-[#18181C] text-[#FFFFFF] flex items-center justify-center p-6">
+        <div className="min-h-screen wild-backdrop text-[#FFFFFF] flex items-center justify-center p-6">
           <div className="max-w-md w-full liquid-glass rounded-2xl p-6 space-y-4">
             <h2 className="text-lg font-semibold text-white">Something went wrong</h2>
-            <p className="text-sm text-[#A5A5AA] leading-relaxed break-words">
+            <p className="text-sm text-[#B4C2B6] leading-relaxed break-words">
               {displayMsg}
             </p>
             <button
@@ -54,7 +54,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 this.setState({ hasError: false, errorMessage: '' });
                 window.location.reload();
               }}
-              className="px-4 py-2 text-sm font-medium text-white bg-[#723BFA] hover:bg-[#8B5CF6] rounded-lg transition-colors cursor-pointer"
+              className="px-4 py-2 text-sm font-medium text-white bg-[#FF6B1A] hover:bg-[#FF8533] rounded-lg transition-colors cursor-pointer"
             >
               Reload Workspace
             </button>

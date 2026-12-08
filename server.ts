@@ -117,7 +117,7 @@ async function runProcessingPipeline(job: ServerJobRecord): Promise<void> {
   try {
     if (!job.hasAudio) {
       throw new Error(
-        'This video does not contain an audio track. AIClip requires spoken audio to transcribe and detect highlights.'
+        'This video does not contain an audio track. WildClip requires spoken audio to transcribe and detect highlights.'
       );
     }
 
@@ -490,7 +490,7 @@ async function startServer() {
     if (req.query.download === '1') {
       res.setHeader(
         'Content-Disposition',
-        `attachment; filename="AIClip_${filename}"`
+        `attachment; filename="WildClip_${filename}"`
       );
     }
     res.setHeader('Content-Type', 'video/mp4');
@@ -554,7 +554,7 @@ async function startServer() {
           oembed.thumbnail_url || `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
         captionsAvailable: false,
         limitationNote:
-          'YouTube restricts automated server-side downloading of raw video streams. AIClip never fakes unrendered clips—please upload a local MP4, MOV, or WebM copy of your video to extract audio, generate dynamic captions, and export 9:16 MP4 shorts.',
+          'YouTube restricts automated server-side downloading of raw video streams. WildClip never fakes unrendered clips—please upload a local MP4, MOV, or WebM copy of your video to extract audio, generate dynamic captions, and export 9:16 MP4 shorts.',
       };
 
       res.json(result);
@@ -583,7 +583,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`AIClip server listening on http://0.0.0.0:${PORT}`);
+    console.log(`WildClip server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

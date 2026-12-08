@@ -183,7 +183,7 @@ export function ProjectStudioView({
           <a
             href={`${selectedClip.downloadUrl}?download=1`}
             download
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] rounded-xl transition-colors whitespace-nowrap self-start sm:self-auto shadow-[0_10px_28px_-10px_rgba(114,59,250,0.85)]"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] rounded-xl transition-colors whitespace-nowrap self-start sm:self-auto shadow-[0_10px_28px_-10px_rgba(255,107,26,0.85)]"
           >
             <Download className="w-4 h-4" />
             <span>Export MP4</span>
@@ -209,10 +209,14 @@ export function ProjectStudioView({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Stage: Large 9:16 Vertical Preview + Floating Glass Transport + Source Timeline */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="relative rounded-3xl bg-[#121216] border border-white/[0.1] p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden">
+            <div className="relative rounded-3xl bg-[#0D1710] border border-white/[0.1] p-6 sm:p-8 flex flex-col items-center justify-center overflow-hidden">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[320px] h-[180px] rounded-full bg-[#723BFA]/18 blur-[90px]"
+                className="pointer-events-none absolute top-0 left-1/3 -translate-x-1/2 w-[300px] h-[180px] rounded-full bg-[#FF6B1A]/20 blur-[90px]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 right-1/3 translate-x-1/2 w-[300px] h-[180px] rounded-full bg-[#22C55E]/16 blur-[90px]"
               />
 
               {/* Vertical 9:16 Cinema Frame */}
@@ -253,7 +257,9 @@ export function ProjectStudioView({
                             i === activeOverlayChunk.activeIdx
                               ? captionPreset === 'gold-impact'
                                 ? 'text-[#B9F500]'
-                                : 'text-[#8B5CF6]'
+                                : captionPreset === 'bold-pop'
+                                  ? 'text-[#FF8533]'
+                                  : 'text-[#4ADE80]'
                               : 'text-white'
                           }`}
                         >
@@ -273,7 +279,7 @@ export function ProjectStudioView({
                   type="button"
                   onClick={togglePlayback}
                   aria-label={isPlaying ? 'Pause clip' : 'Play clip'}
-                  className="w-8 h-8 rounded-lg bg-[#723BFA] hover:bg-[#8B5CF6] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                  className="w-8 h-8 rounded-lg bg-[#FF6B1A] hover:bg-[#FF8533] text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
                 >
                   {isPlaying ? (
                     <Pause className="w-4 h-4" />
@@ -328,7 +334,7 @@ export function ProjectStudioView({
                 </span>
               </div>
 
-              <div className="relative h-10 rounded-xl bg-[#131317] border border-white/[0.08] overflow-hidden">
+              <div className="relative h-10 rounded-xl bg-[#0B120D] border border-white/[0.08] overflow-hidden">
                 {clips.map((clip) => {
                   const leftPct = (clip.startSec / totalSourceSec) * 100;
                   const widthPct = Math.max(
@@ -345,7 +351,7 @@ export function ProjectStudioView({
                       title={clip.title}
                       className={`absolute top-1.5 bottom-1.5 rounded-lg transition-all cursor-pointer ${
                         isSel
-                          ? 'bg-[#723BFA]/70 border border-[#B9F500] z-10'
+                          ? 'bg-[#FF6B1A]/75 border border-[#B9F500] z-10'
                           : 'bg-white/[0.08] border border-white/[0.12] hover:bg-white/[0.16]'
                       }`}
                     />
@@ -364,8 +370,8 @@ export function ProjectStudioView({
                 onClick={() => setInspectorTab('clips')}
                 className={`inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   inspectorTab === 'clips'
-                    ? 'bg-[#723BFA] text-white'
-                    : 'text-[#A5A5AA] hover:text-white'
+                    ? 'bg-[#FF6B1A] text-white'
+                    : 'text-[#B4C2B6] hover:text-white'
                 }`}
               >
                 <Scissors className="w-3.5 h-3.5" />
@@ -376,8 +382,8 @@ export function ProjectStudioView({
                 onClick={() => setInspectorTab('style')}
                 className={`inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   inspectorTab === 'style'
-                    ? 'bg-[#723BFA] text-white'
-                    : 'text-[#A5A5AA] hover:text-white'
+                    ? 'bg-[#FF6B1A] text-white'
+                    : 'text-[#B4C2B6] hover:text-white'
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -388,8 +394,8 @@ export function ProjectStudioView({
                 onClick={() => setInspectorTab('transcript')}
                 className={`inline-flex items-center justify-center gap-1.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                   inspectorTab === 'transcript'
-                    ? 'bg-[#723BFA] text-white'
-                    : 'text-[#A5A5AA] hover:text-white'
+                    ? 'bg-[#FF6B1A] text-white'
+                    : 'text-[#B4C2B6] hover:text-white'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -408,7 +414,7 @@ export function ProjectStudioView({
                       onClick={() => setSelectedClipId(clip.id)}
                       className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer space-y-2 ${
                         isSelected
-                          ? 'liquid-glass border-[#8B5CF6]'
+                          ? 'liquid-glass border-[#FF8533]'
                           : 'liquid-glass-subtle hover:border-white/25'
                       }`}
                     >
@@ -466,13 +472,13 @@ export function ProjectStudioView({
                       max={Math.max(0, trimEnd - 2)}
                       value={trimStart}
                       onChange={(e) => setTrimStart(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-xs font-mono-tabular text-white bg-[#18181C]/90 border border-white/[0.12] focus:border-[#8B5CF6] rounded-lg focus:outline-none"
+                      className="w-full px-3 py-2 text-xs font-mono-tabular text-white bg-[#0B120D]/90 border border-white/[0.12] focus:border-[#FF8533] rounded-lg focus:outline-none"
                     />
                   </div>
                   <div className="space-y-1">
                     <label
                       htmlFor="trim-end-sec"
-                      className="block text-xs text-[#A5A5AA]"
+                      className="block text-xs text-[#B4C2B6]"
                     >
                       End Time (sec)
                     </label>
@@ -484,21 +490,21 @@ export function ProjectStudioView({
                       max={project.durationSec || 3600}
                       value={trimEnd}
                       onChange={(e) => setTrimEnd(Number(e.target.value))}
-                      className="w-full px-3 py-2 text-xs font-mono-tabular text-white bg-[#18181C]/90 border border-white/[0.12] focus:border-[#8B5CF6] rounded-lg focus:outline-none"
+                      className="w-full px-3 py-2 text-xs font-mono-tabular text-white bg-[#0B120D]/90 border border-white/[0.12] focus:border-[#FF8533] rounded-lg focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <span className="block text-xs text-[#A5A5AA]">9:16 Framing</span>
+                  <span className="block text-xs text-[#B4C2B6]">9:16 Framing</span>
                   <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
                       onClick={() => setFramingMode('crop')}
                       className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                         framingMode === 'crop'
-                          ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                          : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                          ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                          : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                       }`}
                     >
                       Center Fill Crop
@@ -508,8 +514,8 @@ export function ProjectStudioView({
                       onClick={() => setFramingMode('fit')}
                       className={`px-3 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                         framingMode === 'fit'
-                          ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                          : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                          ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                          : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                       }`}
                     >
                       Blurred Fill Fit
@@ -518,7 +524,7 @@ export function ProjectStudioView({
                 </div>
 
                 <div className="space-y-2">
-                  <span className="block text-xs text-[#A5A5AA]">Subtitle Preset</span>
+                  <span className="block text-xs text-[#B4C2B6]">Subtitle Preset</span>
                   <div className="grid grid-cols-2 gap-2">
                     {CAPTION_TEMPLATES.map((tpl) => (
                       <button
@@ -527,8 +533,8 @@ export function ProjectStudioView({
                         onClick={() => setCaptionPreset(tpl.id)}
                         className={`px-3 py-2 text-left text-xs font-medium rounded-lg border transition-colors cursor-pointer truncate ${
                           captionPreset === tpl.id
-                            ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                            : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                            ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                            : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                         }`}
                       >
                         {tpl.name}
@@ -548,7 +554,7 @@ export function ProjectStudioView({
                   type="button"
                   disabled={rerendering}
                   onClick={() => void handleRerenderClip()}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] disabled:opacity-50 rounded-xl transition-colors cursor-pointer"
                 >
                   {rerendering ? (
                     <Loader2 className="w-4 h-4 animate-spin text-[#B9F500]" />

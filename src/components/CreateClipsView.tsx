@@ -219,7 +219,7 @@ export function CreateClipsView({
       if (!uploaded.hasAudio) {
         setUploadState('error');
         setPipelineError(
-          'This video has no audio stream. AIClip needs spoken audio to generate transcripts and detect highlights.'
+          'This video has no audio stream. WildClip needs spoken audio to generate transcripts and detect highlights.'
         );
         return;
       }
@@ -368,8 +368,8 @@ export function CreateClipsView({
             onClick={() => setInputMode('local')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
               inputMode === 'local'
-                ? 'bg-[#723BFA] text-white'
-                : 'text-[#A5A5AA] hover:text-white'
+                ? 'bg-[#FF6B1A] text-white'
+                : 'text-[#B4C2B6] hover:text-white'
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -380,8 +380,8 @@ export function CreateClipsView({
             onClick={() => setInputMode('youtube')}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
               inputMode === 'youtube'
-                ? 'bg-[#723BFA] text-white'
-                : 'text-[#A5A5AA] hover:text-white'
+                ? 'bg-[#FF6B1A] text-white'
+                : 'text-[#B4C2B6] hover:text-white'
             }`}
           >
             <Link2 className="w-3.5 h-3.5" />
@@ -394,7 +394,7 @@ export function CreateClipsView({
         <div className="space-y-6">
           {/* Active Upload / Processing Monitor */}
           {(uploadState === 'uploading' || uploadState === 'processing') && (
-            <div className="glass-floating rounded-2xl p-6 space-y-5 border-[#723BFA]/50">
+            <div className="glass-floating rounded-2xl p-6 space-y-5 border-[#FF6B1A]/50">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2.5">
@@ -405,7 +405,7 @@ export function CreateClipsView({
                         : pipelineEvent?.message || 'Initializing AI pipeline...'}
                     </h2>
                   </div>
-                  <p className="text-xs text-[#A5A5AA] font-mono-tabular">
+                  <p className="text-xs text-[#B4C2B6] font-mono-tabular">
                     {selectedFile?.name}
                   </p>
                 </div>
@@ -420,7 +420,7 @@ export function CreateClipsView({
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs text-[#A5A5AA]">
+                <div className="flex items-center justify-between text-xs text-[#B4C2B6]">
                   <span>
                     {uploadState === 'uploading' ? 'Upload Progress' : 'Pipeline Progress'}
                   </span>
@@ -430,9 +430,9 @@ export function CreateClipsView({
                       : `${pipelineEvent?.percent ?? 10}%`}
                   </span>
                 </div>
-                <div className="h-2 w-full bg-white/[0.06] rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-white/[0.08] rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#723BFA] via-[#8B5CF6] to-[#B9F500] transition-all duration-300"
+                    className="h-full bg-gradient-to-r from-[#FF6B1A] via-[#22C55E] to-[#B9F500] transition-all duration-300"
                     style={{
                       width: `${
                         uploadState === 'uploading'
@@ -456,16 +456,16 @@ export function CreateClipsView({
                         key={stage.key}
                         className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
                           isCurrent
-                            ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
+                            ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
                             : isDone
                               ? 'bg-white/[0.04] border-[#B9F500]/45 text-[#B9F500]'
-                              : 'bg-white/[0.02] border-white/[0.08] text-[#A5A5AA]'
+                              : 'bg-white/[0.02] border-white/[0.08] text-[#B4C2B6]'
                         }`}
                       >
                         {isDone ? (
                           <CheckCircle2 className="w-3.5 h-3.5 text-[#B9F500] shrink-0" />
                         ) : isCurrent ? (
-                          <Loader2 className="w-3.5 h-3.5 text-[#8B5CF6] animate-spin shrink-0" />
+                          <Loader2 className="w-3.5 h-3.5 text-[#FF8533] animate-spin shrink-0" />
                         ) : (
                           <span className="w-3.5 h-3.5 rounded-full border border-white/15 shrink-0" />
                         )}
@@ -507,13 +507,17 @@ export function CreateClipsView({
                 }}
                 onDragLeave={() => setDragActive(false)}
                 onDrop={handleDrop}
-                className={`relative rounded-[22px] bg-[#18181C]/92 backdrop-blur-2xl p-12 sm:p-20 text-center transition-all duration-200 overflow-hidden ${
-                  dragActive ? 'bg-[#222228]/90 scale-[0.995]' : ''
+                className={`relative rounded-[22px] bg-[#0D1710]/92 backdrop-blur-2xl p-12 sm:p-20 text-center transition-all duration-200 overflow-hidden ${
+                  dragActive ? 'bg-[#132217]/92 scale-[0.995]' : ''
                 }`}
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[360px] h-[180px] rounded-full bg-[#723BFA]/20 blur-[90px]"
+                  className="pointer-events-none absolute -top-24 left-1/3 -translate-x-1/2 w-[320px] h-[180px] rounded-full bg-[#FF6B1A]/25 blur-[90px]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-24 right-1/3 translate-x-1/2 w-[320px] h-[180px] rounded-full bg-[#22C55E]/20 blur-[90px]"
                 />
                 <input
                   ref={fileInputRef}
@@ -532,14 +536,14 @@ export function CreateClipsView({
                     <h2 className="font-clash text-2xl sm:text-3xl font-bold text-white">
                       Drop your master footage
                     </h2>
-                    <p className="text-xs sm:text-sm text-[#A5A5AA] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#B4C2B6] leading-relaxed">
                       MP4, MOV, WebM, or MKV up to 500 MB. Spoken dialogue is automatically transcribed and cut into vertical 9:16 shorts.
                     </p>
                   </div>
 
                   <label
                     htmlFor="aiclip-file-upload"
-                    className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] rounded-xl transition-colors cursor-pointer shadow-[0_14px_34px_-10px_rgba(114,59,250,0.9)]"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] rounded-xl transition-colors cursor-pointer shadow-[0_14px_34px_-10px_rgba(255,107,26,0.9)]"
                   >
                     <Upload className="w-4 h-4" />
                     <span>Choose Video File</span>
@@ -551,7 +555,7 @@ export function CreateClipsView({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Source Video Preview */}
               <div className="lg:col-span-7 liquid-glass rounded-2xl overflow-hidden">
-                <div className="aspect-video bg-[#131317] flex items-center justify-center">
+                <div className="aspect-video bg-[#0B120D] flex items-center justify-center">
                   {previewUrl && (
                     <video
                       src={previewUrl}
@@ -573,7 +577,7 @@ export function CreateClipsView({
                     <p className="font-display text-sm font-semibold text-white truncate">
                       {selectedFile.name}
                     </p>
-                    <div className="flex items-center gap-2 text-xs text-[#A5A5AA] font-mono-tabular flex-wrap">
+                    <div className="flex items-center gap-2 text-xs text-[#B4C2B6] font-mono-tabular flex-wrap">
                       <span>{formatBytes(selectedFile.size)}</span>
                       {videoMeta && (
                         <>
@@ -591,7 +595,7 @@ export function CreateClipsView({
                     <button
                       type="button"
                       onClick={handleClearFile}
-                      className="px-3.5 py-1.5 text-xs font-medium text-[#A5A5AA] hover:text-white liquid-glass-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="px-3.5 py-1.5 text-xs font-medium text-[#B4C2B6] hover:text-white liquid-glass-subtle rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       Replace
                     </button>
@@ -604,7 +608,7 @@ export function CreateClipsView({
                 <div className="space-y-1.5">
                   <label
                     htmlFor="project-title-input"
-                    className="block text-xs font-medium text-[#A5A5AA]"
+                    className="block text-xs font-medium text-[#B4C2B6]"
                   >
                     Project Title
                   </label>
@@ -615,12 +619,12 @@ export function CreateClipsView({
                     onChange={(e) => setProjectTitle(e.target.value)}
                     disabled={uploadState === 'uploading' || uploadState === 'processing'}
                     placeholder="My Podcast Episode"
-                    className="w-full px-3.5 py-2.5 text-sm text-white bg-[#18181C]/90 border border-white/[0.12] focus:border-[#8B5CF6] rounded-xl focus:outline-none"
+                    className="w-full px-3.5 py-2.5 text-sm text-white bg-[#0B120D]/90 border border-white/[0.12] focus:border-[#FF8533] rounded-xl focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="block text-xs font-medium text-[#A5A5AA]">
+                  <span className="block text-xs font-medium text-[#B4C2B6]">
                     Caption Style
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -632,12 +636,12 @@ export function CreateClipsView({
                         onClick={() => setCaptionPreset(tpl.id)}
                         className={`p-3 text-left rounded-xl border transition-colors cursor-pointer ${
                           captionPreset === tpl.id
-                            ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                            : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                            ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                            : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                         }`}
                       >
                         <p className="text-xs font-semibold truncate">{tpl.name}</p>
-                        <p className="text-[11px] text-[#A5A5AA] truncate mt-0.5">
+                        <p className="text-[11px] text-[#B4C2B6] truncate mt-0.5">
                           {tpl.id === 'bold-pop' ? 'Word-by-word pop' : tpl.sampleCategory}
                         </p>
                       </button>
@@ -646,7 +650,7 @@ export function CreateClipsView({
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="block text-xs font-medium text-[#A5A5AA]">
+                  <span className="block text-xs font-medium text-[#B4C2B6]">
                     9:16 Vertical Framing
                   </span>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -656,8 +660,8 @@ export function CreateClipsView({
                       onClick={() => setFramingMode('crop')}
                       className={`px-3 py-2.5 text-xs font-medium rounded-xl border transition-colors cursor-pointer ${
                         framingMode === 'crop'
-                          ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                          : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                          ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                          : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                       }`}
                     >
                       Center Fill Crop
@@ -668,8 +672,8 @@ export function CreateClipsView({
                       onClick={() => setFramingMode('fit')}
                       className={`px-3 py-2.5 text-xs font-medium rounded-xl border transition-colors cursor-pointer ${
                         framingMode === 'fit'
-                          ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-white'
-                          : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                          ? 'bg-[#FF6B1A]/20 border-[#FF8533] text-white'
+                          : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                       }`}
                     >
                       Blurred Fill Fit
@@ -678,7 +682,7 @@ export function CreateClipsView({
                 </div>
 
                 <div className="space-y-2.5">
-                  <span className="block text-xs font-medium text-[#A5A5AA]">
+                  <span className="block text-xs font-medium text-[#B4C2B6]">
                     Target Clip Length
                   </span>
                   <div className="grid grid-cols-4 gap-2">
@@ -690,8 +694,8 @@ export function CreateClipsView({
                         onClick={() => setTargetDurationSec(sec)}
                         className={`py-2 text-xs font-mono-tabular font-medium rounded-xl border transition-colors cursor-pointer ${
                           targetDurationSec === sec
-                            ? 'bg-[#723BFA]/20 border-[#8B5CF6] text-[#B9F500]'
-                            : 'bg-white/[0.03] border-white/[0.08] text-[#A5A5AA] hover:text-white'
+                            ? 'bg-[#22C55E]/20 border-[#B9F500] text-[#B9F500]'
+                            : 'bg-white/[0.03] border-white/[0.08] text-[#B4C2B6] hover:text-white'
                         }`}
                       >
                         {sec}s
@@ -706,7 +710,7 @@ export function CreateClipsView({
                   whileTap={{ scale: 0.99 }}
                   disabled={uploadState === 'uploading' || uploadState === 'processing'}
                   onClick={startProcessing}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] disabled:opacity-50 rounded-xl transition-colors cursor-pointer shadow-[0_12px_32px_-10px_rgba(114,59,250,0.85)]"
+                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] disabled:opacity-50 rounded-xl transition-colors cursor-pointer shadow-[0_12px_32px_-10px_rgba(255,107,26,0.85)]"
                 >
                   <span>
                     {uploadState === 'uploading' || uploadState === 'processing'
@@ -726,7 +730,7 @@ export function CreateClipsView({
             <h2 className="font-display text-lg font-semibold text-white">
               Inspect a YouTube Video URL
             </h2>
-            <p className="text-xs sm:text-sm text-[#A5A5AA]">
+            <p className="text-xs sm:text-sm text-[#B4C2B6]">
               Verify video metadata via YouTube’s official oEmbed API before importing your source file.
             </p>
           </div>
@@ -737,13 +741,13 @@ export function CreateClipsView({
               value={youtubeUrl}
               onChange={(e) => setYoutubeUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=..."
-              className="flex-1 px-4 py-2.5 text-sm text-white bg-[#18181C]/90 border border-white/[0.12] focus:border-[#8B5CF6] rounded-xl focus:outline-none"
+              className="flex-1 px-4 py-2.5 text-sm text-white bg-[#0B120D]/90 border border-white/[0.12] focus:border-[#FF8533] rounded-xl focus:outline-none"
             />
             <button
               type="button"
               disabled={youtubeLoading}
               onClick={() => void handleInspectYouTube()}
-              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] disabled:opacity-60 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] disabled:opacity-60 rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {youtubeLoading ? 'Inspecting...' : 'Inspect URL'}
             </button>
@@ -757,19 +761,19 @@ export function CreateClipsView({
           )}
 
           {youtubeInfo && (
-            <div className="border border-white/[0.1] bg-[#18181C]/80 rounded-2xl overflow-hidden">
+            <div className="border border-white/[0.1] bg-[#0B120D]/80 rounded-2xl overflow-hidden">
               <div className="p-4 flex flex-col sm:flex-row gap-4 items-start">
                 <img
                   src={youtubeInfo.thumbnailUrl}
                   alt={youtubeInfo.title}
                   referrerPolicy="no-referrer"
-                  className="w-full sm:w-44 aspect-video object-cover rounded-xl border border-white/[0.1] shrink-0 bg-[#222228]"
+                  className="w-full sm:w-44 aspect-video object-cover rounded-xl border border-white/[0.1] shrink-0 bg-[#121C15]"
                 />
                 <div className="space-y-1.5 min-w-0">
                   <p className="font-display text-sm font-semibold text-white">
                     {youtubeInfo.title}
                   </p>
-                  <p className="text-xs text-[#A5A5AA]">
+                  <p className="text-xs text-[#B4C2B6]">
                     {youtubeInfo.authorName} · ID:{' '}
                     <span className="font-mono-tabular text-[#B9F500]">
                       {youtubeInfo.videoId}
@@ -778,13 +782,13 @@ export function CreateClipsView({
                 </div>
               </div>
               <div className="px-4 py-3.5 border-t border-white/[0.08] bg-white/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <p className="text-xs text-[#A5A5AA] leading-relaxed">
+                <p className="text-xs text-[#B4C2B6] leading-relaxed">
                   {youtubeInfo.limitationNote}
                 </p>
                 <button
                   type="button"
                   onClick={() => setInputMode('local')}
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className="px-4 py-2 text-xs font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] rounded-xl transition-colors cursor-pointer whitespace-nowrap shrink-0"
                 >
                   Upload Local Video
                 </button>

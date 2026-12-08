@@ -13,7 +13,7 @@ export function LiquidGlassCard({
   children,
   className = '',
   maxTiltDeg = 3,
-  highlightColor = 'rgba(139, 92, 246, 0.16)',
+  highlightColor = 'rgba(255, 107, 26, 0.16)',
   interactive = true,
 }: LiquidGlassCardProps) {
   const cardRef = useRef<HTMLDivElement | null>(null);

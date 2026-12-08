@@ -392,8 +392,8 @@ function getAssStyleForPreset(preset: CaptionPresetId): PresetAssConfig {
         fontSize: 78,
         bold: -1,
         baseColorAss: '&H00FFFFFF',
-        activeColorAss: '&H00FA8BA7', // #A78BFA violet
-        outlineColorAss: '&H000A0A0E',
+        activeColorAss: '&H0080DE4A', // #4ADE80 lush green
+        outlineColorAss: '&H000B120D',
         backColorAss: '&H80000000',
         borderStyle: 1,
         outline: 6,
@@ -409,7 +409,7 @@ function getAssStyleForPreset(preset: CaptionPresetId): PresetAssConfig {
         bold: -1,
         baseColorAss: '&H00FFFFFF',
         activeColorAss: '&H0000F5B9', // #B9F500 Acid Lime
-        outlineColorAss: '&H00121216',
+        outlineColorAss: '&H000B120D',
         backColorAss: '&H90000000',
         borderStyle: 1,
         outline: 7,
@@ -424,9 +424,9 @@ function getAssStyleForPreset(preset: CaptionPresetId): PresetAssConfig {
         fontSize: 60,
         bold: 0,
         baseColorAss: '&H00F8FAFC',
-        activeColorAss: '&H00F65C8B', // #8B5CF6 violet
-        outlineColorAss: '&H00101014',
-        backColorAss: '&H66101014',
+        activeColorAss: '&H005EC522', // #22C55E emerald green
+        outlineColorAss: '&H000B120D',
+        backColorAss: '&H660B120D',
         borderStyle: 3,
         outline: 14,
         shadow: 0,
@@ -441,8 +441,8 @@ function getAssStyleForPreset(preset: CaptionPresetId): PresetAssConfig {
         fontSize: 82,
         bold: -1,
         baseColorAss: '&H00FFFFFF',
-        activeColorAss: '&H00F65C8B', // #8B5CF6 electric violet
-        outlineColorAss: '&H0007070A',
+        activeColorAss: '&H001A6BFF', // #FF6B1A wild orange
+        outlineColorAss: '&H000B120D',
         backColorAss: '&H90000000',
         borderStyle: 1,
         outline: 7,

@@ -8,11 +8,11 @@ interface HelpCenterViewProps {
 const FAQ_ITEMS = [
   {
     q: 'Which video formats and file sizes are supported?',
-    a: 'AIClip supports MP4, MOV, WebM, and MKV files up to 500 MB. Videos must include an audio track with intelligible spoken dialogue so AI transcription can detect highlight hooks.',
+    a: 'WildClip supports MP4, MOV, WebM, and MKV files up to 500 MB. Videos must include an audio track with intelligible spoken dialogue so AI transcription can detect highlight hooks.',
   },
   {
     q: 'Why can YouTube URLs be inspected but not automatically downloaded to MP4?',
-    a: 'YouTube prohibits automated third-party downloading of raw video streams under its Terms of Service. AIClip inspects official public oEmbed metadata for YouTube links and asks you to upload a local copy to perform genuine FFmpeg audio extraction, 9:16 framing, and burned-in MP4 rendering.',
+    a: 'YouTube prohibits automated third-party downloading of raw video streams under its Terms of Service. WildClip inspects official public oEmbed metadata for YouTube links and asks you to upload a local copy to perform genuine FFmpeg audio extraction, 9:16 framing, and burned-in MP4 rendering.',
   },
   {
     q: 'How does the AI highlight detection choose short segments?',
@@ -40,7 +40,7 @@ export function HelpCenterView({ onStartCreating }: HelpCenterViewProps) {
         <h1 className="font-clash text-4xl sm:text-5xl font-bold tracking-[-0.035em] leading-[0.98] text-white">
           Workflow guide.
         </h1>
-        <p className="text-sm sm:text-base text-[#A5A5AA]">
+        <p className="text-sm sm:text-base text-[#B4C2B6]">
           Supported media specs, pipeline architecture, and export guidance for Shorts, TikTok, and Reels.
         </p>
       </div>
@@ -48,25 +48,25 @@ export function HelpCenterView({ onStartCreating }: HelpCenterViewProps) {
       {/* Platform Specifications */}
       <div className="liquid-glass rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
         <div className="p-6 space-y-1.5">
-          <p className="text-xs text-[#A5A5AA]">Output Resolution</p>
+          <p className="text-xs text-[#B4C2B6]">Output Resolution</p>
           <p className="font-clash text-2xl font-bold text-[#B9F500] font-mono-tabular">
             1080 × 1920
           </p>
-          <p className="text-xs text-[#A5A5AA]">9:16 H.264 / AAC MP4</p>
+          <p className="text-xs text-[#B4C2B6]">9:16 H.264 / AAC MP4</p>
         </div>
         <div className="p-6 space-y-1.5">
-          <p className="text-xs text-[#A5A5AA]">Recommended Length</p>
-          <p className="font-clash text-2xl font-bold text-white font-mono-tabular">
+          <p className="text-xs text-[#B4C2B6]">Recommended Length</p>
+          <p className="font-clash text-2xl font-bold text-[#FF8533] font-mono-tabular">
             15s – 58s
           </p>
-          <p className="text-xs text-[#A5A5AA]">Shorts, TikTok & Reels</p>
+          <p className="text-xs text-[#B4C2B6]">Shorts, TikTok & Reels</p>
         </div>
         <div className="p-6 space-y-1.5">
-          <p className="text-xs text-[#A5A5AA]">Max Upload Size</p>
+          <p className="text-xs text-[#B4C2B6]">Max Upload Size</p>
           <p className="font-clash text-2xl font-bold text-white font-mono-tabular">
             500 MB
           </p>
-          <p className="text-xs text-[#A5A5AA]">MP4, MOV, WebM, MKV</p>
+          <p className="text-xs text-[#B4C2B6]">MP4, MOV, WebM, MKV</p>
         </div>
       </div>
 
@@ -85,13 +85,13 @@ export function HelpCenterView({ onStartCreating }: HelpCenterViewProps) {
                   {item.q}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-[#A5A5AA] shrink-0 transition-transform duration-150 ${
+                  className={`w-4 h-4 text-[#B4C2B6] shrink-0 transition-transform duration-150 ${
                     isOpen ? 'rotate-180 text-[#B9F500]' : ''
                   }`}
                 />
               </button>
               {isOpen && (
-                <div className="px-6 pb-5 text-xs sm:text-sm text-[#A5A5AA] leading-relaxed">
+                <div className="px-6 pb-5 text-xs sm:text-sm text-[#B4C2B6] leading-relaxed">
                   {item.a}
                 </div>
               )}
@@ -105,14 +105,14 @@ export function HelpCenterView({ onStartCreating }: HelpCenterViewProps) {
           <p className="font-display text-base font-semibold text-white">
             Ready to convert your next video?
           </p>
-          <p className="text-xs sm:text-sm text-[#A5A5AA]">
+          <p className="text-xs sm:text-sm text-[#B4C2B6]">
             Upload a local recording to extract highlights and burn in word-by-word captions.
           </p>
         </div>
         <button
           type="button"
           onClick={onStartCreating}
-          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#723BFA] hover:bg-[#8B5CF6] rounded-xl transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#FF6B1A] hover:bg-[#FF8533] rounded-xl transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
         >
           <span>Start creating</span>
           <ArrowUpRight className="w-4 h-4 text-[#B9F500]" />

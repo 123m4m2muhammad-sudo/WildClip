@@ -32,7 +32,7 @@ export function TemplatesView({
         <h1 className="font-clash text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.035em] leading-[0.98] text-white">
           Kinetic caption styles.
         </h1>
-        <p className="text-sm sm:text-base text-[#A5A5AA] leading-relaxed">
+        <p className="text-sm sm:text-base text-[#B4C2B6] leading-relaxed">
           Preview how word-by-word dynamic captions render inside 1080×1920 vertical exports. Select a preset to apply it to your next short.
         </p>
       </div>
@@ -48,16 +48,16 @@ export function TemplatesView({
               key={tpl.id}
               maxTiltDeg={6}
               highlightColor={
-                tpl.accentHex === '#B9F500'
-                  ? 'rgba(185, 245, 0, 0.14)'
-                  : 'rgba(139, 92, 246, 0.18)'
+                tpl.accentHex === '#FF6B1A'
+                  ? 'rgba(255, 107, 26, 0.2)'
+                  : 'rgba(34, 197, 94, 0.18)'
               }
               className={`flex flex-col ${
-                isSelected ? 'ring-1 ring-[#B9F500]/65' : ''
+                isSelected ? 'ring-1 ring-[#B9F500]/70' : ''
               }`}
             >
               {/* 9:16 Vertical Preview Frame */}
-              <div className="relative aspect-[9/16] bg-[#131317] overflow-hidden">
+              <div className="relative aspect-[9/16] bg-[#0E1711] overflow-hidden">
                 {hasImage ? (
                   <img
                     src={tpl.previewImage}
@@ -69,22 +69,22 @@ export function TemplatesView({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="w-full h-full bg-gradient-to-b from-[#252532] via-[#1C1C23] to-[#131317] flex flex-col items-center justify-center p-6 text-center">
-                    <Film className="w-8 h-8 text-[#A5A5AA] mb-2" />
-                    <span className="text-xs font-mono-tabular text-[#A5A5AA]">
+                  <div className="w-full h-full bg-gradient-to-b from-[#172B1E] via-[#111F15] to-[#0B120D] flex flex-col items-center justify-center p-6 text-center">
+                    <Film className="w-8 h-8 text-[#B4C2B6] mb-2" />
+                    <span className="text-xs font-mono-tabular text-[#B4C2B6]">
                       9:16 EDITORIAL FRAME
                     </span>
                   </div>
                 )}
 
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-[#18181C]/95 via-[#18181C]/20 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#0B120D]/95 via-[#0B120D]/20 to-transparent"
                   aria-hidden="true"
                 />
 
                 <div className="absolute top-3 inset-x-3 flex items-center justify-between text-[10px] font-mono-tabular">
                   <span className="text-white/80">{tpl.sampleCategory.toUpperCase()}</span>
-                  <span className="text-[#A5A5AA]">{tpl.sampleDurationSec}s</span>
+                  <span className="text-[#B4C2B6]">{tpl.sampleDurationSec}s</span>
                 </div>
 
                 {/* Live 3D Floating Word-by-Word Caption Preview */}
@@ -133,7 +133,7 @@ export function TemplatesView({
                   <h2 className="font-display text-sm sm:text-base font-semibold text-white">
                     {tpl.name}
                   </h2>
-                  <p className="text-xs text-[#A5A5AA] leading-relaxed">
+                  <p className="text-xs text-[#B4C2B6] leading-relaxed">
                     {tpl.subtitle}
                   </p>
                 </div>
@@ -143,8 +143,8 @@ export function TemplatesView({
                   onClick={() => onSelectTemplate(tpl.id)}
                   className={`w-full flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-xl transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-[#B9F500] text-[#18181C]'
-                      : 'bg-[#723BFA] hover:bg-[#8B5CF6] text-white'
+                      ? 'bg-[#B9F500] text-[#0B120D]'
+                      : 'bg-[#FF6B1A] hover:bg-[#FF8533] text-white'
                   }`}
                 >
                   {isSelected ? (
