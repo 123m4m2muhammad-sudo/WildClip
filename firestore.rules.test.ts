@@ -1,0 +1,95 @@
+/**
+ * Adversarial Security Verification Suite ("Dirty Dozen" Payloads)
+ * Intended for verification against Firebase Firestore Rules Emulator.
+ */
+export const DIRTY_DOZEN_CASES = [
+  {
+    name: '1. Unauthenticated read on /projects/proj_1',
+    auth: null,
+    operation: 'get',
+    path: '/projects/proj_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Unauthenticated write on /users/user_1',
+    auth: null,
+    operation: 'create',
+    path: '/users/user_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Cross-user PII read on /users/victim/private/profile',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'get',
+    path: '/users/victim/private/profile',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Unscoped list query on /projects without ownerId filter',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'list',
+    path: '/projects',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. Identity spoofing on Project create',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'create',
+    path: '/projects/proj_spoof',
+    payload: { ownerId: 'victim', id: 'proj_spoof' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Shadow field injection (isVerified / role) on Project create',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'create',
+    path: '/projects/proj_shadow',
+    payload: { id: 'proj_shadow', ownerId: 'attacker', isVerified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Unverified email write attempt',
+    auth: { uid: 'unverified', email_verified: false },
+    operation: 'create',
+    path: '/projects/proj_unverified',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. ID path poisoning (> 128 chars or path traversal)',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'create',
+    path: `/projects/${'a'.repeat(130)}`,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Client-spoofed timestamp mismatching request.time',
+    auth: { uid: 'user_1', email_verified: true },
+    operation: 'create',
+    path: '/projects/proj_time',
+    payload: { createdAt: '2020-01-01T00:00:00Z' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Orphaned clip creation under non-owned project',
+    auth: { uid: 'attacker', email_verified: true },
+    operation: 'create',
+    path: '/projects/victim_proj/clips/clip_1',
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Immutable ownerId mutation on Project update',
+    auth: { uid: 'user_1', email_verified: true },
+    operation: 'update',
+    path: '/projects/user_1_proj',
+    payload: { ownerId: 'user_2' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Unbounded transcriptSegments array poisoning (> 500 entries)',
+    auth: { uid: 'user_1', email_verified: true },
+    operation: 'create',
+    path: '/projects/proj_big',
+    payloadCount: 501,
+    expected: 'PERMISSION_DENIED',
+  },
+];

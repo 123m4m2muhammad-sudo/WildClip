@@ -1,0 +1,224 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Entity Validators (Pillar 2)
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'defaultCaptionPreset', 'defaultFramingMode', 'defaultTargetDuration', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'photoURL', 'defaultCaptionPreset', 'defaultFramingMode', 'defaultTargetDuration', 'createdAt', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500))
+        && data.defaultCaptionPreset in ['bold-pop', 'violet-pulse', 'gold-impact', 'clean-glass']
+        && data.defaultFramingMode in ['crop', 'fit']
+        && data.defaultTargetDuration is int && data.defaultTargetDuration >= 15 && data.defaultTargetDuration <= 90
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, projectId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'sourceType', 'status', 'captionPreset', 'framingMode', 'clipCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'sourceType', 'sourceUrl', 'durationSec', 'width', 'height', 'fileSizeBytes', 'status', 'statusMessage', 'captionPreset', 'framingMode', 'serverJobId', 'clipCount', 'transcriptText', 'transcriptSegments', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.id == projectId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.sourceType in ['local', 'youtube']
+        && (!('sourceUrl' in data) || (data.sourceUrl is string && data.sourceUrl.size() <= 500))
+        && (!('durationSec' in data) || (data.durationSec is number && data.durationSec >= 0 && data.durationSec <= 43200))
+        && (!('width' in data) || (data.width is int && data.width >= 0 && data.width <= 10000))
+        && (!('height' in data) || (data.height is int && data.height >= 0 && data.height <= 10000))
+        && (!('fileSizeBytes' in data) || (data.fileSizeBytes is int && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 2147483648))
+        && data.status in ['uploading', 'processing', 'completed', 'failed']
+        && (!('statusMessage' in data) || (data.statusMessage is string && data.statusMessage.size() <= 300))
+        && data.captionPreset in ['bold-pop', 'violet-pulse', 'gold-impact', 'clean-glass']
+        && data.framingMode in ['crop', 'fit']
+        && (!('serverJobId' in data) || (data.serverJobId is string && data.serverJobId.size() <= 128 && data.serverJobId.matches('^[a-zA-Z0-9_\\-]*$')))
+        && data.clipCount is int && data.clipCount >= 0 && data.clipCount <= 100
+        && (!('transcriptText' in data) || (data.transcriptText is string && data.transcriptText.size() <= 120000))
+        && (!('transcriptSegments' in data) || (data.transcriptSegments is list && data.transcriptSegments.size() <= 500 && (data.transcriptSegments.size() == 0 || data.transcriptSegments[0] is map)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidClip(data, projectId, clipId) {
+      return data.keys().hasAll(['id', 'projectId', 'ownerId', 'title', 'category', 'startSec', 'endSec', 'framingMode', 'captionPreset', 'renderStatus', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'projectId', 'ownerId', 'title', 'hookText', 'category', 'rationale', 'startSec', 'endSec', 'framingMode', 'captionPreset', 'renderStatus', 'downloadUrl', 'words', 'createdAt', 'updatedAt'])
+        && isValidId(data.id)
+        && data.id == clipId
+        && isValidId(data.projectId)
+        && data.projectId == projectId
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && (!('hookText' in data) || (data.hookText is string && data.hookText.size() <= 260))
+        && data.category in ['Hook', 'Educational', 'Explanation', 'Storytelling', 'Funny', 'Conclusion', 'Interesting']
+        && (!('rationale' in data) || (data.rationale is string && data.rationale.size() <= 500))
+        && data.startSec is number && data.startSec >= 0
+        && data.endSec is number && data.endSec > data.startSec
+        && data.framingMode in ['crop', 'fit']
+        && data.captionPreset in ['bold-pop', 'violet-pulse', 'gold-impact', 'clean-glass']
+        && data.renderStatus in ['pending', 'rendering', 'ready', 'error']
+        && (!('downloadUrl' in data) || (data.downloadUrl is string && data.downloadUrl.size() <= 500))
+        && (!('words' in data) || (data.words is list && data.words.size() <= 400 && (data.words.size() == 0 || data.words[0] is map)))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Users Collection (PII isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'defaultCaptionPreset', 'defaultFramingMode', 'defaultTargetDuration', 'updatedAt']);
+      allow delete: if false;
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && isValidId(docId) && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().updatedAt == request.time;
+        allow update: if isValidId(userId)
+          && isValidId(docId)
+          && isVerifiedUser()
+          && isOwner(userId)
+          && isValidUserPrivateInfo(incoming(), userId)
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+        allow delete: if false;
+      }
+    }
+
+    // Projects Collection
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId)
+        && isSignedIn()
+        && (resource == null || resource.data.ownerId == request.auth.uid);
+      allow list: if isSignedIn()
+        && resource.data.ownerId == request.auth.uid;
+      allow create: if isValidId(projectId)
+        && isVerifiedUser()
+        && isValidProject(incoming(), projectId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(projectId)
+        && isVerifiedUser()
+        && existing().ownerId == request.auth.uid
+        && isValidProject(incoming(), projectId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update processing pipeline result
+          (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusMessage', 'durationSec', 'width', 'height', 'clipCount', 'transcriptText', 'transcriptSegments', 'serverJobId', 'updatedAt'])) ||
+          // Action: Update project settings or title
+          (incoming().diff(existing()).affectedKeys().hasOnly(['title', 'captionPreset', 'framingMode', 'updatedAt']))
+        );
+      allow delete: if isValidId(projectId)
+        && isVerifiedUser()
+        && existing().ownerId == request.auth.uid;
+
+      // Clips Subcollection (Master Gate checks parent Project)
+      match /clips/{clipId} {
+        allow get: if isValidId(projectId)
+          && isValidId(clipId)
+          && isSignedIn()
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid
+          && (resource == null || resource.data.ownerId == request.auth.uid);
+        allow list: if isSignedIn()
+          && resource.data.ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+        allow create: if isValidId(projectId)
+          && isValidId(clipId)
+          && isVerifiedUser()
+          && isValidClip(incoming(), projectId, clipId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/projects/$(projectId))
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+        allow update: if isValidId(projectId)
+          && isValidId(clipId)
+          && isVerifiedUser()
+          && existing().ownerId == request.auth.uid
+          && isValidClip(incoming(), projectId, clipId)
+          && incoming().id == existing().id
+          && incoming().projectId == existing().projectId
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid
+          && (
+            // Action: Trim, adjust style, or update render output
+            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'startSec', 'endSec', 'framingMode', 'captionPreset', 'renderStatus', 'downloadUrl', 'words', 'updatedAt'])
+          );
+        allow delete: if isValidId(projectId)
+          && isValidId(clipId)
+          && isVerifiedUser()
+          && existing().ownerId == request.auth.uid
+          && get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+      }
+    }
+  }
+}

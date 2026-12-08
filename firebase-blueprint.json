@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and default AIClip rendering preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "defaultCaptionPreset": {
+          "type": "string",
+          "enum": ["bold-pop", "violet-pulse", "gold-impact", "clean-glass"]
+        },
+        "defaultFramingMode": {
+          "type": "string",
+          "enum": ["crop", "fit"]
+        },
+        "defaultTargetDuration": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "defaultCaptionPreset", "defaultFramingMode", "defaultTargetDuration", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing the user's verified email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A video-to-shorts conversion project containing source metadata, transcript, and processing state.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["local", "youtube"]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "durationSec": {
+          "type": "number"
+        },
+        "width": {
+          "type": "integer"
+        },
+        "height": {
+          "type": "integer"
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["uploading", "processing", "completed", "failed"]
+        },
+        "statusMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "captionPreset": {
+          "type": "string",
+          "enum": ["bold-pop", "violet-pulse", "gold-impact", "clean-glass"]
+        },
+        "framingMode": {
+          "type": "string",
+          "enum": ["crop", "fit"]
+        },
+        "serverJobId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "clipCount": {
+          "type": "integer"
+        },
+        "transcriptText": {
+          "type": "string",
+          "maxLength": 120000
+        },
+        "transcriptSegments": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "ownerId", "title", "sourceType", "status", "captionPreset", "framingMode", "clipCount", "createdAt", "updatedAt"]
+    },
+    "Clip": {
+      "title": "Clip",
+      "description": "An AI-detected short-form clip belonging to a parent Project.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "hookText": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Hook", "Educational", "Explanation", "Storytelling", "Funny", "Conclusion", "Interesting"]
+        },
+        "rationale": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "startSec": {
+          "type": "number"
+        },
+        "endSec": {
+          "type": "number"
+        },
+        "framingMode": {
+          "type": "string",
+          "enum": ["crop", "fit"]
+        },
+        "captionPreset": {
+          "type": "string",
+          "enum": ["bold-pop", "violet-pulse", "gold-impact", "clean-glass"]
+        },
+        "renderStatus": {
+          "type": "string",
+          "enum": ["pending", "rendering", "ready", "error"]
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "words": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "projectId", "ownerId", "title", "category", "startSec", "endSec", "framingMode", "captionPreset", "renderStatus", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile preferences readable and writable only by the owning authenticated user."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-isolated PII subcollection storing verified user email."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Video-to-shorts conversion projects owned by authenticated users."
+    },
+    "/projects/{projectId}/clips/{clipId}": {
+      "schema": { "$ref": "#/entities/Clip" },
+      "description": "Vertical 9:16 clip definitions and render metadata scoped under their parent project."
+    }
+  }
+}

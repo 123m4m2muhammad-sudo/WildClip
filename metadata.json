@@ -1,0 +1,6 @@
+{
+  "name": "AIClip",
+  "description": "AI-powered platform that converts long videos into vertical 9:16 short clips with dynamic captions and highlight detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
